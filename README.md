@@ -17,6 +17,9 @@ use LLMs with your notes privately and offline.
 - Ensure you have LM Studio set up and that the [server](https://lmstudio.ai/docs/developer/core/server) is running **with the CORS option enabled**.
 - Once the plugin is installed, visit the plugin's settings page in Obsidian and verify it can connect to LM Studio.
 
+> [!NOTE]
+> Small models may fail to reply when reading note content if their context limit is too small.  It's recommended to have a context length of at least 64256 tokens.
+
 ### Chat view
 - You can reveal the chat window via the Obsidian command pallete or ribbon menu.
 - To chat with notes, begin typing '[[' to open a file picker or use the file picker 
