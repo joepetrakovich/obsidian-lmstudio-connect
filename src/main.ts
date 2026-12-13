@@ -6,10 +6,12 @@ import { t } from './i18n';
 import { ModelStore } from './services/models-store.svelte';
 import { Config } from './services/models';
 import { CodeBlockChatHost } from './codeblockchathost';
+import { ChatHistory } from './services/chat-history';
 
 export default class LMStudioConnectPlugin extends Plugin {
 	settings: PluginSettings;
 	modelStore: ModelStore;
+	chatHistory: ChatHistory;
 	unloadSettings: () => void;
 
 	async onload() {
@@ -20,6 +22,7 @@ export default class LMStudioConnectPlugin extends Plugin {
 		this.settings = settings;
 		this.unloadSettings = dispose;
 		this.modelStore = new ModelStore(this.app, settings);
+		this.chatHistory = new ChatHistory(this.app, this.manifest);
 
 		this.addSettingTab(new SettingsTab(this.app, this));
 

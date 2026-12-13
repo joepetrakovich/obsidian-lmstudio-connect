@@ -8,11 +8,16 @@ export class ChatSession {
 	abortController = $state<AbortController>();
 	errored = false;
 	private lastInput: InputValue | undefined;
+	private ready: Promise<void>;
 
 	constructor(
 		private plugin: LMStudioConnectPlugin,
 		private restoreInput?: (text: string) => void,
-	) {}
+	) {
+		this.ready = this.plugin.chatHistory
+			.load()
+			.then((exchanges) => { this.exchanges = exchanges; });
+	}
 
 	get onabort() {
 		const controller = this.abortController;
@@ -20,6 +25,8 @@ export class ChatSession {
 	}
 
 	async send(message?: InputValue) {
+		await this.ready;
+
 		const input = message ?? this.lastInput;
 		if (!input) return;
 		this.lastInput = input;
@@ -60,11 +67,16 @@ export class ChatSession {
 
 		this.abortController = undefined;
 		exchange.response.status = this.errored ? "error" : "completed";
+
+		if (!this.errored) {
+			await this.plugin.chatHistory.save(this.exchanges);
+		}
 	}
 
 	clear() {
 		this.exchanges = [];
 		this.current = undefined;
+		void this.plugin.chatHistory.delete();
 	}
 
 	async resend() {

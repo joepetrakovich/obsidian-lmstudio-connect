@@ -3,9 +3,9 @@
 	import { Config } from "src/services/models";
 	import ExchangeView from "./Exchange.svelte";
 	import { setPluginContext } from "src/services/context";
-	import { ChatSession } from "src/services/chat-session.svelte";
 	import CancelButton from "./CancelButton.svelte";
 	import SendButton from "./SendButton.svelte";
+	import { CodeBlockSession } from "src/services/code-block-session.svelte";
 
 	let { plugin, config }: { plugin: LMStudioConnectPlugin; config: Config } =
 		$props();
@@ -13,7 +13,7 @@
 	// svelte-ignore state_referenced_locally
 	setPluginContext(plugin);
 	// svelte-ignore state_referenced_locally
-	const session = new ChatSession(plugin);
+	const session = new CodeBlockSession(plugin);
 	const exchange = $derived(session.current);
 
 	function send() {
