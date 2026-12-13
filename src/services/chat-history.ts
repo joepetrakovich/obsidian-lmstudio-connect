@@ -23,7 +23,6 @@ export class ChatHistory {
 	}
 
 	async save(exchanges: Exchange[]) {
-		this.adapter.mkdir
 		await this.adapter.write(this.path, JSON.stringify(exchanges));
 	}
 
