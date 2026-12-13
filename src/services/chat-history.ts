@@ -10,7 +10,7 @@ export class ChatHistory {
 
 	constructor(app: App, manifest: PluginManifest) {
 		this.adapter = app.vault.adapter;
-		this.path = normalizePath(`${app.vault.configDir}/plugins/${manifest.id}/chat-history/${FILE}`);
+		this.path = normalizePath(`${app.vault.configDir}/plugins/${manifest.id}/${FILE}`);
 	}
 
 	async load(): Promise<Exchange[]> {
@@ -23,6 +23,7 @@ export class ChatHistory {
 	}
 
 	async save(exchanges: Exchange[]) {
+		this.adapter.mkdir
 		await this.adapter.write(this.path, JSON.stringify(exchanges));
 	}
 
