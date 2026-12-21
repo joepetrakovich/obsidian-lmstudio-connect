@@ -23,6 +23,8 @@ export default class LMStudioConnectPlugin extends Plugin {
 		this.unloadSettings = dispose;
 		this.modelStore = new ModelStore(this.app, settings);
 		this.sessionStore = new SessionStore(this.app, settings, this.manifest);
+		// import the session saved by older releases before any chat view can pick a session
+		await this.sessionStore.migrateLatestSession();
 
 		this.addSettingTab(new SettingsTab(this.app, this));
 

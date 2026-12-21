@@ -9,13 +9,17 @@ export class SessionStore {
 	private _settings: PluginSettings;
 	private readonly adapter: DataAdapter;
 	private readonly path: string;
+	private readonly legacyLatestPath: string;
 	private _currentSessionId = $state("");
 	private _refreshSessionsListRequested = $state(0);
 
 	constructor(app: App, settings: PluginSettings, manifest: PluginManifest) {
 		this._settings = settings;
 		this.adapter = app.vault.adapter;
-		this.path = normalizePath(`${app.vault.configDir}/plugins/${manifest.id}/sessions/`);
+		const manifestPath = normalizePath(`${app.vault.configDir}/plugins/${manifest.id}`);
+		this.path = normalizePath(`${manifestPath}/sessions/`);
+		// where older releases saved the single most recent chat (up to 1.9.4)
+		this.legacyLatestPath = normalizePath(`${manifestPath}/latest.json`);
 		this._currentSessionId = this._settings.lastActiveSessionId;
 	}
 
@@ -45,7 +49,7 @@ export class SessionStore {
 		} else {
 			this._settings.chatSessions.push({
 				id: sessionId,
-				name: exchanges.first()?.userMessage.content.substring(0, 30) ?? "Unnamed",
+				name: this.#nameForSession(exchanges),
 				lastModifiedDateMs: Date.now(),
 				pinned: false
 			})
@@ -98,6 +102,43 @@ export class SessionStore {
 		if (!await this.adapter.exists(this.path)) {
 			await this.adapter.mkdir(this.path);
 		}
+	}
+
+	#nameForSession(exchanges: Exchange[]): string {
+		return exchanges.first()?.userMessage.content.substring(0, 30) ?? "Unnamed";
+	}
+
+	/**
+	 * Imports the single session saved by older releases as latest.json in the
+	 * plugin's manifest directory, then removes that file so it is not
+	 * imported again on subsequent loads.
+	 * **/
+	async migrateLatestSession() {
+		let parsed: unknown;
+		try {
+			parsed = JSON.parse(await this.adapter.read(this.legacyLatestPath));
+		}
+		catch {
+			// file missing (nothing to migrate) or unreadable; leave it alone so data isn't lost
+			return;
+		}
+
+		if (Array.isArray(parsed) && (parsed as Exchange[]).length > 0) {
+			const exchanges = parsed as Exchange[];
+			const sessionId = crypto.randomUUID();
+			await this.#ensureSessionFolderExists();
+			await this.adapter.write(normalizePath(`${this.path}/${sessionId}.json`), JSON.stringify(exchanges));
+			this._settings.chatSessions.push({
+				id: sessionId,
+				name: this.#nameForSession(exchanges),
+				lastModifiedDateMs: Date.now(),
+				pinned: false
+			});
+			this.setCurrentSessionId(sessionId);
+			this._refreshSessionsListRequested += 1;
+		}
+
+		await this.adapter.remove(this.legacyLatestPath);
 	}
 
 }

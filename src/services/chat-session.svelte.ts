@@ -16,7 +16,6 @@ export class ChatSession {
 		private restoreInput?: (text: string) => void,
 	) {
 		if (sessionId) {
-			console.log("ses", sessionId);
 			this.ready = this.plugin.sessionStore
 				.load(this.sessionId)
 				.then((exchanges) => { this.exchanges = exchanges; });
@@ -79,7 +78,6 @@ export class ChatSession {
 		exchange.response.status = this.errored ? "error" : "completed";
 
 		if (!this.errored) {
-			console.log(this.sessionId);
 			await this.plugin.sessionStore.save(this.sessionId, this.exchanges);
 		}
 	}

@@ -19,6 +19,25 @@
 </script>
 
 <div class="container">
+	<div class="toolbar">
+		<div
+			tabindex="0"
+			{@attach icon("undo-2")}
+			{@attach tooltip(t("chat.returnToChat"))}
+			class="clickable-icon"
+			onclick={ontoggle}
+			onkeydown={ontoggle}
+			aria-label={t("chat.returnToChat")}
+			role="button"
+		></div>
+		<span>{t("chatSessions.chats")}</span>
+		<div
+			tabindex="0"
+			{@attach icon("undo-2")}
+			class="clickable-icon spacing"
+			role="button"
+		></div>
+	</div>
 	{#await sessionStore.listSessions()}
 		<div
 			class="connecting"
@@ -57,6 +76,25 @@
 </div>
 
 <style>
+	.toolbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-bottom: var(--size-4-1);
+	}
+	.toolbar span {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		color: var(--text-faint);
+		max-width: 60%;
+		font-size: var(--font-ui-medium);
+		user-select: none;
+	}
+	.spacing {
+		visibility: hidden;
+	}
+
 	ul {
 		list-style-type: none;
 		margin: 0;

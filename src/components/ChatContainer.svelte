@@ -6,11 +6,8 @@
 	import ChatInput from "./ChatInput.svelte";
 	import TopToolbar from "./TopToolbar.svelte";
 	import ExchangeView from "./Exchange.svelte";
-	import { tooltip } from "./Tooltip.svelte";
-	import { icon } from "./Icon.svelte";
 	import ChatSessionList from "./ChatSessionList.svelte";
 	import { signalChatViewActive } from "src/services/settings.svelte";
-	import { t } from "src/i18n";
 
 	let { plugin }: { plugin: LMStudioConnectPlugin } = $props();
 	// svelte-ignore state_referenced_locally
@@ -50,25 +47,6 @@
 
 <div class={["lmsc container", { showSidebar }]}>
 	<aside>
-		<div class="toolbar">
-			<div
-				tabindex="0"
-				{@attach icon("undo-2")}
-				{@attach tooltip(t("chat.returnToChat"))}
-				class="clickable-icon"
-				onclick={toggleChatList}
-				onkeydown={toggleChatList}
-				aria-label={t("chat.returnToChat")}
-				role="button"
-			></div>
-			<span>{t("chatSessions.chats")}</span>
-			<div
-				tabindex="0"
-				{@attach icon("undo-2")}
-				class="clickable-icon spacing"
-				role="button"
-			></div>
-		</div>
 		<ChatSessionList ontoggle={toggleChatList} />
 	</aside>
 	<main>
@@ -120,24 +98,6 @@
 	}
 	.lmsc.showSidebar aside {
 		display: block;
-	}
-	aside .toolbar {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding-bottom: var(--size-4-1);
-	}
-	aside .toolbar span {
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		color: var(--text-faint);
-		max-width: 60%;
-		font-size: var(--font-ui-medium);
-		user-select: none;
-	}
-	aside .spacing {
-		visibility: hidden;
 	}
 
 	ul {

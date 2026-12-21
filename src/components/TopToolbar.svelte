@@ -4,9 +4,9 @@
 	import { tooltip } from "./Tooltip.svelte";
 	import { signalChatViewActive } from "src/services/settings.svelte";
 	import { t } from "src/i18n";
+
 	const plugin = getPluginContext();
 	const sessionStore = plugin.sessionStore;
-	//TODO: really the store could know current session id stuff instead of passing
 
 	let { sessionId, ontoggle }: { sessionId: string; ontoggle: () => void } =
 		$props();
