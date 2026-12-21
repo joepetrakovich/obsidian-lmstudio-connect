@@ -6,15 +6,25 @@
 	import ChatInput from "./ChatInput.svelte";
 	import TopToolbar from "./TopToolbar.svelte";
 	import ExchangeView from "./Exchange.svelte";
+	import { tooltip } from "./Tooltip.svelte";
+	import { icon } from "./Icon.svelte";
+	import ChatSessionList from "./ChatSessionList.svelte";
+	import { signalChatViewActive } from "src/services/settings.svelte";
 
 	let { plugin }: { plugin: LMStudioConnectPlugin } = $props();
 	// svelte-ignore state_referenced_locally
 	setPluginContext(plugin);
 	const useVaultTools = $derived(plugin.settings.useVaultTools);
 
+	let showSidebar: boolean = $state(false);
 	let input = $state<ChatInput>();
 	// svelte-ignore state_referenced_locally
-	const session = new ChatSession(plugin, (text) => input?.set(text));
+	const session = $derived(
+		new ChatSession(plugin, plugin.sessionStore.currentSessionId, (text) =>
+			input?.set(text),
+		),
+	);
+
 	let bufferHeight = $state(0);
 
 	async function onsend() {
@@ -25,44 +35,74 @@
 		await session.send({ text, display });
 	}
 
-	function clearMessages(e: Event) {
-		e.preventDefault();
-		session.clear();
-	}
-
 	function resend() {
 		void session.resend();
 	}
+
+	function toggleChatList() {
+		showSidebar = !showSidebar;
+		if (!showSidebar) {
+			signalChatViewActive();
+		}
+	}
 </script>
 
-<div class="lmsc container">
-	<TopToolbar onclear={clearMessages} />
+<div class={["lmsc container", { showSidebar }]}>
+	<aside>
+		<div class="toolbar">
+			<div
+				tabindex="0"
+				{@attach icon("undo-2")}
+				{@attach tooltip("Return to chat")}
+				class="clickable-icon"
+				onclick={toggleChatList}
+				onkeydown={toggleChatList}
+				aria-label={"Return to chat"}
+				role="button"
+			></div>
+			<span>Chats</span>
+			<div
+				tabindex="0"
+				{@attach icon("undo-2")}
+				class="clickable-icon spacing"
+				role="button"
+			></div>
+		</div>
+		<ChatSessionList ontoggle={toggleChatList} />
+	</aside>
+	<main>
+		<TopToolbar sessionId={session.id} ontoggle={toggleChatList} />
 
-	{#if session.exchanges.length}
-		<ul
-			bind:clientHeight={bufferHeight}
-			style="--buffer-height: {bufferHeight}px"
-		>
-			{#each session.exchanges as exchange}
-				<ExchangeView {exchange} onretry={resend} />
-			{/each}
-		</ul>
-	{:else}
-		<EmptyView />
-	{/if}
+		{#if session.exchanges.length}
+			<ul
+				bind:clientHeight={bufferHeight}
+				style="--buffer-height: {bufferHeight}px"
+			>
+				{#each session.exchanges as exchange}
+					<ExchangeView {exchange} onretry={resend} />
+				{/each}
+			</ul>
+		{:else}
+			<EmptyView />
+		{/if}
 
-	{#key useVaultTools}
-		<ChatInput
-			bind:this={input}
-			{onsend}
-			onabort={session.onabort}
-			disablenoterefs={!useVaultTools}
-		/>
-	{/key}
+		{#key useVaultTools}
+			<ChatInput
+				bind:this={input}
+				{onsend}
+				onabort={session.onabort}
+				disablenoterefs={!useVaultTools}
+			/>
+		{/key}
+	</main>
 </div>
 
 <style>
 	.container {
+		container-type: inline-size;
+		height: 100%;
+	}
+	.container > main {
 		container-type: inline-size;
 		height: 100%;
 		display: flex;
@@ -70,6 +110,33 @@
 		overflow: hidden;
 		gap: var(--size-4-1);
 		padding-bottom: var(--size-4-1);
+	}
+	.lmsc aside {
+		display: none;
+	}
+	.lmsc.showSidebar main {
+		display: none;
+	}
+	.lmsc.showSidebar aside {
+		display: block;
+	}
+	aside .toolbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-bottom: var(--size-4-1);
+	}
+	aside .toolbar span {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		color: var(--text-faint);
+		max-width: 60%;
+		font-size: var(--font-ui-medium);
+		user-select: none;
+	}
+	aside .spacing {
+		visibility: hidden;
 	}
 
 	ul {

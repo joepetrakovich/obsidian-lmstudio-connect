@@ -22,6 +22,15 @@ div.lmsc.container {
 .lmsc-add-server-modal svg.lucide-loader {
 	animation: spin 2s linear infinite;
 }
+.lmsc-rename-session-setting .setting-item-info {
+	display:none;
+}
+.lmsc-rename-session-setting .setting-item-control input {
+	width: 100%;
+}
+.lmsc-mod-rename-session .modal-content .setting-item {
+	border-top: none !important;
+}
 .lmsc-text-error {
   color: var(--text-error);
 }

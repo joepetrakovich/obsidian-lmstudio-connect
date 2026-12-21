@@ -1,4 +1,8 @@
-<div>
+<script lang="ts">
+	let { size = '6px' }: { size?: string } = $props();
+</script>
+
+<div style:font-size={size}>
 	<pre>
  __         __    __     ______     ______   
 /\ \       /\ "-./  \   /\  ___\   /\  ___\  
@@ -15,7 +19,7 @@
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
-		font-size: 6px;
-		color: var(--interactive-accent)
+		color: var(--interactive-accent);
+		user-select: none;
 	}
 </style> 

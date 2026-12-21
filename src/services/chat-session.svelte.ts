@@ -12,11 +12,21 @@ export class ChatSession {
 
 	constructor(
 		private plugin: LMStudioConnectPlugin,
+		private sessionId: string,
 		private restoreInput?: (text: string) => void,
 	) {
-		this.ready = this.plugin.chatHistory
-			.load()
-			.then((exchanges) => { this.exchanges = exchanges; });
+		if (sessionId) {
+			console.log("ses", sessionId);
+			this.ready = this.plugin.sessionStore
+				.load(this.sessionId)
+				.then((exchanges) => { this.exchanges = exchanges; });
+		} else {
+			this.sessionId = crypto.randomUUID();
+		}
+	}
+
+	get id() {
+		return this.sessionId;
 	}
 
 	get onabort() {
@@ -69,14 +79,9 @@ export class ChatSession {
 		exchange.response.status = this.errored ? "error" : "completed";
 
 		if (!this.errored) {
-			await this.plugin.chatHistory.save(this.exchanges);
+			console.log(this.sessionId);
+			await this.plugin.sessionStore.save(this.sessionId, this.exchanges);
 		}
-	}
-
-	clear() {
-		this.exchanges = [];
-		this.current = undefined;
-		void this.plugin.chatHistory.delete();
 	}
 
 	async resend() {
