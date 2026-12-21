@@ -103,7 +103,7 @@
 					<span {@attach icon("arrow-right")}></span>
 					{toolCallLabel(message)}
 				{:else if message.type === "stream_error"}
-					Something went wrong...
+					{t("errors.somethingWentWrongEllipsis")}
 				{/if}
 			</div>
 		{/each}

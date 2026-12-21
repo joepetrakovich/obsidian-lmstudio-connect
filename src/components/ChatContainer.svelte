@@ -10,6 +10,7 @@
 	import { icon } from "./Icon.svelte";
 	import ChatSessionList from "./ChatSessionList.svelte";
 	import { signalChatViewActive } from "src/services/settings.svelte";
+	import { t } from "src/i18n";
 
 	let { plugin }: { plugin: LMStudioConnectPlugin } = $props();
 	// svelte-ignore state_referenced_locally
@@ -53,14 +54,14 @@
 			<div
 				tabindex="0"
 				{@attach icon("undo-2")}
-				{@attach tooltip("Return to chat")}
+				{@attach tooltip(t("chat.returnToChat"))}
 				class="clickable-icon"
 				onclick={toggleChatList}
 				onkeydown={toggleChatList}
-				aria-label={"Return to chat"}
+				aria-label={t("chat.returnToChat")}
 				role="button"
 			></div>
-			<span>Chats</span>
+			<span>{t("chatSessions.chats")}</span>
 			<div
 				tabindex="0"
 				{@attach icon("undo-2")}

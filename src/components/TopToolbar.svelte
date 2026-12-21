@@ -3,6 +3,7 @@
 	import { icon } from "./Icon.svelte";
 	import { tooltip } from "./Tooltip.svelte";
 	import { signalChatViewActive } from "src/services/settings.svelte";
+	import { t } from "src/i18n";
 	const plugin = getPluginContext();
 	const sessionStore = plugin.sessionStore;
 	//TODO: really the store could know current session id stuff instead of passing
@@ -25,22 +26,22 @@
 	<div
 		tabindex="0"
 		{@attach icon("text-align-start")}
-		{@attach tooltip("Toggle chat list")}
+		{@attach tooltip(t("chatSessions.chats"))}
 		class="clickable-icon"
 		onclick={ontoggle}
 		onkeydown={ontoggle}
-		aria-label={"Toggle chat list"}
+		aria-label={t("chatSessions.chats")}
 		role="button"
 	></div>
 	<span>{sessionMetadata.name}</span>
 	<div
 		tabindex="0"
 		{@attach icon("plus")}
-		{@attach tooltip("New chat")}
+		{@attach tooltip(t("chatSessions.newChat"))}
 		class="new-chat clickable-icon"
 		onclick={newChat}
 		onkeydown={newChat}
-		aria-label={"New chat"}
+		aria-label={t("chatSessions.newChat")}
 		role="button"
 	></div>
 </div>

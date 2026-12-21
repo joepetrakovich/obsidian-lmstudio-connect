@@ -50,7 +50,7 @@
 					</div>
 				</li>
 			{:else}
-				<span class="empty">No saved chats</span>
+				<span class="empty">{t("chatSessions.noSavedChats")}</span>
 			{/each}
 		</ul>
 	{/await}

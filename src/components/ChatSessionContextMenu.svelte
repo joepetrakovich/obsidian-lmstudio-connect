@@ -3,6 +3,7 @@
 	import { tooltip } from "./Tooltip.svelte";
 	import { icon } from "./Icon.svelte";
 	import { App, Menu, Modal, Notice, Setting } from "obsidian";
+	import { t } from "src/i18n";
 
 	const plugin = getPluginContext();
 
@@ -18,27 +19,27 @@
 		if (sessionMetadata?.pinned) {
 			menu.addItem((item) =>
 				item
-					.setTitle("Unpin")
+					.setTitle(t("chatSessions.unpin"))
 					.setIcon("pin-off")
 					.setDisabled(!sessionMetadata)
 					.onClick(() => {
 						if (sessionMetadata) {
 							sessionMetadata.pinned = false;
-							new Notice("Chat session unpinned.");
+							new Notice(t("chatSessions.unpinned"));
 						}
 					}),
 			);
 		} else {
 			menu.addItem((item) =>
 				item
-					.setTitle("Pin")
+					.setTitle(t("chatSessions.pin"))
 					.setIcon("pin")
 					.setDisabled(!sessionMetadata)
 					.onClick(() => {
 						if (sessionMetadata) {
 							sessionMetadata.pinned = true;
 							sessionMetadata.lastModifiedDateMs = Date.now();
-							new Notice("Chat session pinned.");
+							new Notice(t("chatSessions.pinned"));
 						}
 					}),
 			);
@@ -46,7 +47,7 @@
 
 		menu.addItem((item) =>
 			item
-				.setTitle("Rename...")
+				.setTitle(t("chatSessions.rename"))
 				.setIcon("pencil")
 				.setDisabled(!sessionMetadata)
 				.onClick(() => {
@@ -56,7 +57,7 @@
 						(result) => {
 							if (sessionMetadata && result && sessionMetadata.name !== result) {
 								sessionMetadata.name = result;
-								new Notice(`Chat session renamed.`);
+								new Notice(t("chatSessions.renamed"));
 							}
 						},
 					).open();
@@ -67,12 +68,12 @@
 
 		menu.addItem((item) =>
 			item
-				.setTitle("Delete chat")
+				.setTitle(t("chatSessions.delete"))
 				.setDisabled(!sessionMetadata)
 				.setIcon("trash")
 				.onClick(() => {
 					plugin.sessionStore.deleteSession(sessionId);
-					new Notice("Chat session deleted.");
+					new Notice(t("chatSessions.deleted"));
 				}),
 		);
 
@@ -90,7 +91,7 @@
 			onSubmit: (result: string) => void,
 		) {
 			super(app);
-			this.setTitle("Chat name");
+			this.setTitle(t("chatSessions.renameTitle"));
 			this.modalEl.addClass("lmsc-mod-rename-session");
 			this.name = '';
 			this.initialValue = initialValue;
@@ -113,14 +114,14 @@
 			new Setting(this.contentEl)
 				.addButton((btn) =>
 					btn
-						.setButtonText("Save")
+						.setButtonText(t("serverModal.save"))
 						.setCta()
 						.onClick(() => {
 							this.save();
 						}),
 				)
 				.addButton((btn) =>
-					btn.setButtonText("Cancel").onClick(() => {
+					btn.setButtonText(t("confirm.cancel")).onClick(() => {
 						this.close();
 					}),
 				);
@@ -139,11 +140,11 @@
 	<div
 		tabindex="0"
 		{@attach icon("more-vertical")}
-		{@attach tooltip("More options")}
+		{@attach tooltip(t("chatSessions.moreOptions"))}
 		class="clickable-icon"
 		{onclick}
 		onkeydown={null}
-		aria-label={"More options"}
+		aria-label={t("chatSessions.moreOptions")}
 		role="button"
 	></div>
 </div>

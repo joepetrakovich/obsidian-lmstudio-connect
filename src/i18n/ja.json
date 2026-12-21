@@ -67,7 +67,23 @@
     "prompt": "プロンプト",
     "clearChat": "チャットをクリア",
     "retry": "再試行",
-    "cancel": "キャンセル"
+    "cancel": "キャンセル",
+    "returnToChat": "チャットに戻る"
+  },
+  "chatSessions": {
+    "pin": "固定",
+    "unpin": "固定を解除",
+    "rename": "名前を変更...",
+    "delete": "チャットを削除",
+    "pinned": "チャットセッションがピン留めされました。",
+    "unpinned": "チャットセッションのピン留めが解除されました。",
+    "renamed": "チャットセッションの名前が変更されました。",
+    "deleted": "チャットセッションが削除されました。",
+    "renameTitle": "チャット名",
+    "moreOptions": "その他のオプション",
+    "chats": "チャット",
+    "newChat": "新規チャット",
+    "noSavedChats": "保存済みのチャットなし"
   },
   "messages": {
 	  "thinking": "考え中...",
@@ -91,6 +107,7 @@
   },
   "errors": {
     "somethingWentWrong": "エラーが発生しました。LM Studioは接続されていますか？",
+    "somethingWentWrongEllipsis": "何かがうまくいきませんでした…",
     "codeBlockYamlParseError": "設定が無効です。プロンプトがありませんか？"
   }
 }

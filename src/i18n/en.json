@@ -68,7 +68,23 @@
 	"prompt": "Prompt",
     "clearChat": "Clear chat",
     "retry": "Retry",
-	"cancel": "Cancel"
+	"cancel": "Cancel",
+	"returnToChat": "Return to chat"
+  },
+  "chatSessions": {
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "rename": "Rename...",
+    "delete": "Delete chat",
+    "pinned": "Chat session pinned.",
+    "unpinned": "Chat session unpinned.",
+    "renamed": "Chat session renamed.",
+    "deleted": "Chat session deleted.",
+    "renameTitle": "Chat name",
+    "moreOptions": "More options",
+    "chats": "Chats",
+    "newChat": "New chat",
+    "noSavedChats": "No saved chats"
   },
   "messages": {
 	  "thinking": "Thinking...",
@@ -92,6 +108,7 @@
   },
   "errors": {
     "somethingWentWrong": "Something went wrong.  Is LM Studio connected?",
+    "somethingWentWrongEllipsis": "Something went wrong...",
 	"codeBlockYamlParseError": "Invalid configuration.  Missing prompt?"
   }
 }

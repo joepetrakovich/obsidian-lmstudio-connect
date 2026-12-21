@@ -67,7 +67,23 @@
     "prompt": "提示词",
     "clearChat": "清除聊天",
     "retry": "重试",
-    "cancel": "取消"
+    "cancel": "取消",
+    "returnToChat": "返回聊天"
+  },
+  "chatSessions": {
+    "pin": "固定",
+    "unpin": "取消固定",
+    "rename": "重命名...",
+    "delete": "删除聊天",
+    "pinned": "聊天会话已固定。",
+    "unpinned": "聊天会话已取消固定。",
+    "renamed": "聊天会话已重命名。",
+    "deleted": "聊天会话已删除。",
+    "renameTitle": "聊天名称",
+    "moreOptions": "更多选项",
+    "chats": "聊天",
+    "newChat": "新聊天",
+    "noSavedChats": "没有已保存的聊天记录"
   },
   "messages": {
 	  "thinking": "思考中...",
@@ -91,6 +107,7 @@
   },
   "errors": {
     "somethingWentWrong": "出错了。LM Studio 是否已连接？",
+    "somethingWentWrongEllipsis": "出错了...",
     "codeBlockYamlParseError": "配置无效。缺少提示词？"
   }
 }
