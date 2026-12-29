@@ -2,6 +2,7 @@ import { tool } from "ai";
 import { htmlToMarkdown } from "obsidian";
 import { requestUrl } from "obsidian";
 import { extractTextFromHTML } from "src/services/htmltextextractor";
+import { assertPublicHttpUrl } from "./webFetchUrl";
 import z from "zod";
 
 //NOTE: this is the webFetch tool from opencode, just refitted for Obsidian.
@@ -38,10 +39,9 @@ export const createWebFetchTool = () => {
 		description: DESCRIPTION,
 		inputSchema:  webFetchSchema ,
 		execute: async (params: WebFetchInput) => {
-			// Validate URL
-			if (!params.url.startsWith("http://") && !params.url.startsWith("https://")) {
-				throw new Error("URL must start with http:// or https://")
-			}
+			// Validate URL: public http(s) only, never local/private hosts
+			// (the model picks this URL and may be steered by untrusted content).
+			const url = assertPublicHttpUrl(params.url);
 			const timeout = Math.min((params.timeout ?? DEFAULT_TIMEOUT / 1000) * 1000, MAX_TIMEOUT)
 
 			const controller = new AbortController()
@@ -65,7 +65,7 @@ export const createWebFetchTool = () => {
 			}
 
 			const response = await requestUrl({
-				url: params.url,
+				url: url.href,
 				headers: {
 					"User-Agent":
 						"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
